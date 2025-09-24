@@ -1,0 +1,27 @@
+import { useRef, useState } from "react";
+import { usd_to_mmk } from "../libs/math";
+
+export default function App() {
+  const [result, setResult] = useState(0);
+  const inputRef = useRef();
+  const rateInputRef = useRef(0);
+
+  return (
+    <div>
+      <h1 role="title">Converter</h1>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          setResult(usd_to_mmk(inputRef.current.value, rateInputRef.current.value));
+        }}
+      >
+        <input type="text" role="input" ref={inputRef} />
+        <input type="text" role="rateInput" ref={rateInputRef} />
+        <button type="submit" role="button">
+          Convert
+        </button>
+      </form>
+      <div role="result">{result}</div>
+    </div>
+  );
+}
